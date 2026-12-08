@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>يومي</title>
+<meta name="claude:search" content="مخطط يومي عربي لتنظيم المهام بالأيام والأسابيع والشهور. يحتوي على الصلوات والأذكار وورد القرآن كمهام أساسية بخانات اختيار، ومهام إضافية بنسبة إنجاز، ومواعيد الصلاة بالطريقة المصرية، وسجل مع فلاتر. يشبه تطبيقات العادات اليومية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="يومي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f5a4d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ea;--card:#fff;--ink:#17302b;--mute:#667a74;--line:#d9e0d6;--pine:#1f5a4d;--on:#fff;--gold:#b9770e;--ok:#2e8b57;--soft:#e2ebe3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f23;--card:#162c31;--ink:#e6efe9;--mute:#8fa8a0;--line:#26414a;--pine:#6fcfa8;--on:#08201a;--gold:#e6b34f;--ok:#6fcfa8;--soft:#1d373d}}
+:root[data-theme="dark"]{--bg:#0e1f23;--card:#162c31;--ink:#e6efe9;--mute:#8fa8a0;--line:#26414a;--pine:#6fcfa8;--on:#08201a;--gold:#e6b34f;--ok:#6fcfa8;--soft:#1d373d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.grow{flex:1;min-width:0}
+.t{font-size:13px;color:var(--mute)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--pine);flex:none}
+input[type=text],input[type=number],input[type=date]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+input[type=range]{width:100%;accent-color:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 14px;background:var(--soft);color:var(--ink)}
+button.p{background:var(--pine);color:var(--on);font-weight:700}
+button.x{background:none;color:var(--mute);padding:4px 8px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--pine);transition:width .3s}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tabs{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;background:none;font-size:14px;color:var(--mute)}.tabs button.on{color:var(--pine);font-weight:700}
+.done .nm{text-decoration:line-through;color:var(--mute)}
+.tm{font-weight:700;color:var(--pine);font-variant-numeric:tabular-nums}
+.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center}
+.pt b{display:block;font-size:17px;color:var(--pine)}.pt .nx{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px}
+.mod>div{background:var(--card);border-radius:14px;padding:14px;max-width:640px;margin:0 auto}
+.mod img{width:100%;display:block;margin:8px 0;border-radius:8px}
+.toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline:12px;z-index:30;background:var(--pine);color:var(--on);padding:12px 14px;border-radius:12px;font-weight:700;text-align:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var KEY="yawmi_v1",memOnly=false;
+var PR=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+var DEF=[
+{id:"fajr",n:"صلاة الفجر",pr:"fajr"},{id:"am",n:"أذكار الصباح",img:1},{id:"duha",n:"صلاة الضحى",pr:"duha"},
+{id:"dhuhr",n:"صلاة الظهر",pr:"dhuhr"},{id:"asr",n:"صلاة العصر",pr:"asr"},{id:"maghrib",n:"صلاة المغرب",pr:"maghrib"},
+{id:"isha",n:"صلاة العشاء",pr:"isha"},{id:"pm",n:"أذكار المساء",img:1},{id:"qiyam",n:"قيام الليل"},
+{id:"wird",n:"ورد من القرآن"},{id:"flex",n:"تمارين المرونة الصباحية"}];
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){S={core:DEF,days:{},imgs:{},adhan:null,miles:0,fired:{},set:{lat:30.4167,lng:31.5667,place:"بلبيس",adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},duha:20,notif:true}}}
+if(!S.start)S.start=dk(new Date());
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!memOnly){memOnly=true;toast("تعذّر الحفظ (الذاكرة ممتلئة أو التخزين مغلق). صدّر نسخة احتياطية.")}}}
+function pad(n){return String(n).padStart(2,"0")}
+function dk(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pd(k){var a=k.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function addD(k,n){var d=pd(k);d.setDate(d.getDate()+n);return dk(d)}
+function day(k){return S.days[k]||(S.days[k]={done:{},ex:[]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var AR=function(n){return Number(n).toLocaleString("ar-EG")};
+function fmt(m){var d=new Date(2000,0,1,0,0);d.setMinutes(Math.round(m));return d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",hour12:true})}
+function dlabel(k){return pd(k).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+
+/* ---- مواعيد الصلاة: الهيئة المصرية العامة للمساحة (فجر 19.5° / عشاء 17.5° / عصر مثل واحد) ---- */
+function calc(date){
+ var y=date.getFullYear(),m=date.getMonth(),dd=date.getDate(),r=Math.PI/180,L0=S.set.lat,Ln=S.set.lng;
+ var D=Date.UTC(y,m,dd,12)/864e5+2440587.5-2451545.0;
+ var g=(357.529+0.98560028*D)%360,q=(280.459+0.98564736*D)%360;
+ var L=(q+1.915*Math.sin(g*r)+0.02*Math.sin(2*g*r))%360,e=23.439-3.6e-7*D;
+ var RA=(Math.atan2(Math.cos(e*r)*Math.sin(L*r),Math.cos(L*r))/r/15+24)%24;
+ var dec=Math.asin(Math.sin(e*r)*Math.sin(L*r)),eq=q/15-RA;eq=(((eq+12)%24)+24)%24-12;
+ var tz=-new Date(y,m,dd,12).getTimezoneOffset()/60,noon=12+tz-Ln/15-eq,ph=L0*r;
+ var den=Math.cos(dec)*Math.cos(ph);
+ function T(a){return Math.acos((-Math.sin(a*r)-Math.sin(dec)*Math.sin(ph))/den)/r/15}
+ var A=Math.atan(1/(1+Math.tan(Math.abs(ph-dec))));
+ var asr=Math.acos((Math.sin(A)-Math.sin(dec)*Math.sin(ph))/den)/r/15;
+ var a=S.set.adj,o={};
+ o.fajr=(noon-T(19.5))*60+a.fajr;o.sunrise=(noon-T(0.833))*60+a.sunrise;
+ o.dhuhr=noon*60+a.dhuhr;o.asr=(noon+asr)*60+a.asr;
+ o.maghrib=(noon+T(0.833))*60+a.maghrib;o.isha=(noon+T(17.5))*60+a.isha;
+ o.duha=o.sunrise+S.set.duha;return o}
+
+/* ---- حالة العرض ---- */
+var cur=dk(new Date()),tab="day",addOpen=false,H={from:addD(dk(new Date()),-6),to:dk(new Date())};
+function canEdit(k){var t=dk(new Date());return k===t||k===addD(t,1)}
+function pct(k){var d=S.days[k];if(!d||!S.core.length)return 0;return Math.round(S.core.filter(function(c){return d.done[c.id]}).length/S.core.length*100)}
+function exAvg(k){var d=S.days[k];if(!d||!d.ex.length)return null;return Math.round(d.ex.reduce(function(a,b){return a+b.p},0)/d.ex.length)}
+function streak(){var k=dk(new Date()),n=0;if(pct(k)<100)k=addD(k,-1);while(S.core.length&&k>=S.start&&pct(k)===100){n++;k=addD(k,-1)}return n}
+
+function render(){
+ var tb=[["day","اليوم"],["hist","السجل"],["set","الإعدادات"]];
+ $("#tabs").innerHTML=tb.map(function(t){return '<button class="'+(tab===t[0]?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join("");
+ $("#app").innerHTML=tab==="day"?vDay():tab==="hist"?vHist():vSet()}
+
+function vDay(){
+ var d=day(cur),today=dk(new Date()),tm1=addD(today,1),ed=cur===today,pl=cur===tm1,can=ed||pl,p=pct(cur),pt=calc(pd(cur)),now=new Date(),nm=now.getHours()*60+now.getMinutes(),nx=null;
+ if(cur===today){for(var i=0;i<PR.length;i++){if(pt[PR[i][0]]>nm){nx=PR[i][0];break}}}
+ var h='<div class="nav"><button data-nav="-1"'+(cur<=S.start?" disabled":"")+' aria-label="اليوم السابق">▶</button><div style="text-align:center"><h1>'+(cur===today?"اليوم":cur===addD(today,1)?"بكرة":"")+'</h1><div class="t">'+dlabel(cur)+'</div></div><button data-nav="1"'+(cur>=tm1?" disabled":"")+' aria-label="اليوم التالي">◀</button></div>';
+ h+='<div class="chips">'+(cur!==today?'<button data-go="'+today+'">اليوم</button>':"")+(ed?'<button data-go="'+tm1+'">خطّط لبكرة</button>':"")+'<span class="t">السلسلة الحالية: '+AR(streak())+' يوم</span></div>'+(ed?"":pl?'<div class="t">تخطيط ليوم غد: أضف مهامك الإضافية الآن، وتُفعَّل المهام الأساسية غداً.</div>':'<div class="t">يوم سابق: للعرض فقط ولا يمكن تعديله.</div>');
+ h+='<div class="pt">'+PR.map(function(x){return '<div class="'+(nx===x[0]?"nx":"")+'"><span class="t">'+x[1]+'</span><b>'+fmt(pt[x[0]])+'</b></div>'}).join("")+'<div><span class="t">الشروق</span><b>'+fmt(pt.sunrise)+'</b></div></div>';
+ h+='<div class="t">إنجاز المهام الأساسية: '+AR(p)+'٪</div><div class="bar"><i style="width:'+p+'%"></i></div>';
+ h+='<h2>المهام الأساسية</h2><div class="card">';
+ S.core.forEach(function(c){var ok=!!d.done[c.id],t=c.pr?pt[c.pr]:null;
+  h+='<div class="row '+(ok?"done":"")+'"><input type="checkbox" data-c="'+c.id+'" '+(ok?"checked":"")+(ed?"":" disabled")+' aria-label="'+esc(c.n)+'"><div class="grow nm">'+esc(c.n)+'</div>'+(t!=null?'<span class="tm">'+fmt(t)+'</span>':"")+(c.img?'<button data-read="'+c.id+'">قراءة</button>':"")+'</div>'});
+ h+=S.core.length?"":'<div class="row t">لا توجد مهام أساسية. أضف من الإعدادات.</div>';
+ h+='</div><h2>مهام إضافية</h2><div class="card">';
+ d.ex.forEach(function(x){h+='<div class="row"><div class="grow"><div class="nm">'+esc(x.t)+'</div><input type="range" min="0" max="100" step="5" value="'+x.p+'" data-ex="'+x.id+'"'+(ed?"":" disabled")+' aria-label="نسبة الإنجاز"></div><b class="tm" id="p'+x.id+'">'+AR(x.p)+'٪</b>'+(can?'<button class="x" data-del="'+x.id+'" aria-label="حذف">✕</button>':"")+'</div>'});
+ h+=d.ex.length?"":'<div class="row t">لا توجد مهام إضافية لهذا اليوم.</div>';
+ h+='</div>';
+ h+=!can?'':addOpen?'<div class="row"><input type="text" id="nt" placeholder="اسم المهمة" maxlength="80"><button class="p" data-add="1">إضافة</button></div>':'<p><button class="p" data-open="1">+ إضافة مهمة</button></p>';
+ return h}
+
+function vHist(){
+ var ks=[],k=H.from<S.start?S.start:H.from,n=0;while(k<=H.to&&k<=dk(new Date())&&n<800){ks.push(k);k=addD(k,1);n++}ks.reverse();
+ var perf=0,sum=0,es=0,en=0,best=0,run=0;
+ ks.slice().reverse().forEach(function(k){var p=pct(k);sum+=p;if(p===100){perf++;run++;best=Math.max(best,run)}else run=0;var a=exAvg(k);if(a!=null){es+=a;en++}});
+ var h='<h1>السجل</h1><div class="chips"><button data-rng="7">آخر أسبوع</button><button data-rng="30">آخر شهر</button><button data-rng="365">آخر سنة</button></div>';
+ h+='<div class="g2"><div><label class="f">من</label><input type="date" id="hf" value="'+H.from+'"></div><div><label class="f">إلى</label><input type="date" id="ht" value="'+H.to+'"></div></div>';
+ h+='<div class="card" style="margin-top:12px"><div class="row"><div class="grow">متوسط المهام الأساسية</div><b>'+AR(ks.length?Math.round(sum/ks.length):0)+'٪</b></div><div class="row"><div class="grow">أيام مكتملة 100٪</div><b>'+AR(perf)+' من '+AR(ks.length)+'</b></div><div class="row"><div class="grow">أطول سلسلة في الفترة</div><b>'+AR(best)+' يوم</b></div><div class="row"><div class="grow">متوسط المهام الإضافية</div><b>'+(en?AR(Math.round(es/en))+"٪":"—")+'</b></div></div>';
+ h+='<h2>الأيام</h2><div class="card">';
+ ks.forEach(function(k){var p=pct(k),a=exAvg(k),d=S.days[k];
+  h+='<div class="row" data-go="'+k+'" style="cursor:pointer"><div class="grow"><div>'+dlabel(k)+'</div><div class="bar" style="margin-top:4px"><i style="width:'+p+'%"></i></div>'+(d&&d.ex.length?'<div class="t">'+d.ex.map(function(x){return esc(x.t)+" "+AR(x.p)+"٪"}).join(" ، ")+'</div>':"")+'</div><b>'+AR(p)+'٪</b></div>'});
+ return h+'</div>'}
+
+function vSet(){
+ var s=S.set,h='<h1>الإعدادات</h1><h2>بداية البرنامج</h2><div class="card" style="padding-bottom:12px"><div class="row"><div class="grow">يبدأ البرنامج من: '+dlabel(S.start)+'</div></div><button class="p" data-start="1">سأبدأ من اليوم</button><div class="t" style="margin-top:6px">تبدأ الإحصائيات والسلسلة من اليوم، وتُخفى الأيام التي قبله. الأيام الماضية للعرض فقط دائماً، ويمكنك التخطيط ليوم غد فقط.</div></div><h2>المهام الأساسية</h2><div class="card">';
+ S.core.forEach(function(c,i){h+='<div class="row"><input type="text" value="'+esc(c.n)+'" data-ren="'+c.id+'"><button class="x" data-up="'+i+'" aria-label="أعلى">▲</button><button class="x" data-del2="'+c.id+'" aria-label="حذف">✕</button></div>'});
+ h+='<div class="row"><input type="text" id="nc" placeholder="مهمة أساسية جديدة"><button class="p" data-addc="1">إضافة</button></div></div>';
+ h+='<h2>الموقع ومواعيد الصلاة</h2><div class="card" style="padding-bottom:12px"><div class="t" style="margin-top:8px">الطريقة: الهيئة المصرية العامة للمساحة (الفجر ١٩٫٥° والعشاء ١٧٫٥° والعصر المذهب الشافعي). المدينة الحالية: '+esc(s.place)+'</div>';
+ h+='<div class="g2"><div><label class="f">خط العرض</label><input type="number" step="0.0001" id="la" value="'+s.lat+'"></div><div><label class="f">خط الطول</label><input type="number" step="0.0001" id="lo" value="'+s.lng+'"></div></div>';
+ h+='<p><button data-gps="1">استخدم موقعي الحالي</button></p><div class="t">تعديل بالدقائق لمطابقة تقويم بلدك الرسمي (+ تأخير / − تقديم):</div><div class="g2">';
+ [["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]].forEach(function(x){h+='<div><label class="f">'+x[1]+'</label><input type="number" step="1" data-adj="'+x[0]+'" value="'+s.adj[x[0]]+'"></div>'});
+ h+='<div><label class="f">الضحى بعد الشروق بـ (دقيقة)</label><input type="number" id="du" value="'+s.duha+'"></div></div></div>';
+ h+='<h2>الإشعارات والأذان</h2><div class="card" style="padding-bottom:12px"><div class="row"><div class="grow">تنبيه وقت الأذان</div><input type="checkbox" id="nf" '+(s.notif?"checked":"")+'></div><div class="chips"><button data-perm="1">السماح بالإشعارات</button><button data-test="1">تجربة الأذان</button></div><label class="f">ملف صوت الأذان (اختياري، حتى ٢ ميجا)</label><input type="file" accept="audio/*" id="au">'+(S.adhan?'<div class="t">تم حفظ الصوت. <button class="x" data-rmau="1">إزالة</button></div>':'<div class="t">الصوت الافتراضي: نغمة تنبيه.</div>')+'</div>';
+ h+='<h2>صور الأذكار</h2><div class="card" style="padding-bottom:12px">';
+ [["am","أذكار الصباح"],["pm","أذكار المساء"]].forEach(function(x){var n=(S.imgs[x[0]]||[]).length;h+='<label class="f">'+x[1]+' ('+AR(n)+' صورة)</label><input type="file" accept="image/*" multiple data-img="'+x[0]+'">'+(n?'<button class="x" data-rmimg="'+x[0]+'">حذف الصور</button>':"")});
+ h+='</div><h2>النسخ الاحتياطي</h2><div class="chips"><button data-exp="1">تصدير نسخة</button><label class="f" style="margin:0">استيراد: <input type="file" accept=".json" id="imp"></label></div>';
+ h+='<p class="t">احفظ نسخة احتياطية من وقت لآخر، لأن بياناتك محفوظة داخل جهازك فقط.</p><p><button data-reset="1" style="color:#c0392b">مسح كل البيانات</button></p>';
+ return h}
+
+/* ---- أحداث ---- */
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},6000)}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-tab],[data-nav],[data-go],[data-open],[data-add],[data-del],[data-del2],[data-up],[data-addc],[data-read],[data-rng],[data-gps],[data-perm],[data-test],[data-rmau],[data-rmimg],[data-exp],[data-reset],[data-start],[data-close]");
+ if(!t)return;var a=t.dataset;unlock();
+ if(a.tab){tab=a.tab;render();window.scrollTo(0,0)}
+ else if(a.nav){var nc=addD(cur,+a.nav);if(nc>=S.start&&nc<=addD(dk(new Date()),1)){cur=nc;addOpen=false;render()}}
+ else if(a.go){cur=a.go;tab="day";render();window.scrollTo(0,0)}
+ else if(a.open){addOpen=true;render();$("#nt").focus()}
+ else if(a.add){if(!canEdit(cur))return;var v=$("#nt").value.trim();if(v){day(cur).ex.push({id:uid(),t:v,p:0});save()}addOpen=false;render()}
+ else if(a.del){if(!canEdit(cur))return;var d=day(cur);d.ex=d.ex.filter(function(x){return x.id!==a.del});save();render()}
+ else if(a.del2){S.core=S.core.filter(function(c){return c.id!==a.del2});save();render()}
+ else if(a.up){var i=+a.up;if(i>0){var c=S.core.splice(i,1)[0];S.core.splice(i-1,0,c);save();render()}}
+ else if(a.addc){var v2=$("#nc").value.trim();if(v2){S.core.push({id:"c"+uid(),n:v2});save();render()}}
+ else if(a.read){var im=S.imgs[a.read]||[];if(!im.length){toast("أضف صور الأذكار من الإعدادات أولاً");return}
+  var m=document.createElement("div");m.className="mod";m.innerHTML='<div><button class="p" data-close="1">إغلاق</button>'+im.map(function(s){return '<img src="'+s+'" alt="">'}).join("")+'<button class="p" data-close="1">إغلاق</button></div>';document.body.appendChild(m)}
+ else if(a.close!==undefined){t.closest(".mod").remove()}
+ else if(a.rng){H.to=dk(new Date());H.from=addD(H.to,-(+a.rng-1));render()}
+ else if(a.gps){navigator.geolocation?navigator.geolocation.getCurrentPosition(function(p){S.set.lat=+p.coords.latitude.toFixed(4);S.set.lng=+p.coords.longitude.toFixed(4);S.set.place="موقعك الحالي";save();render();toast("تم تحديث الموقع")},function(){toast("لم يتم السماح بالموقع. أدخل الإحداثيات يدوياً.")}):toast("المتصفح لا يدعم تحديد الموقع")}
+ else if(a.perm){if(window.Notification){Notification.requestPermission().then(function(r){toast(r==="granted"?"تم السماح بالإشعارات":"الإشعارات غير مسموحة")})}else toast("إشعارات المتصفح غير متاحة هنا. سيعمل التنبيه الصوتي داخل التطبيق.")}
+ else if(a.test){adhan("تجربة الأذان")}
+ else if(a.rmau){S.adhan=null;save();render()}
+ else if(a.rmimg){delete S.imgs[a.rmimg];save();render()}
+ else if(a.exp){var b=new Blob([JSON.stringify(S)],{type:"application/json"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="yawmi-backup-"+dk(new Date())+".json";l.click()}
+ else if(a.start){if(t.dataset.sure){var td=dk(new Date());S.start=td;S.miles=0;cur=td;H.from=td;H.to=td;save();tab="day";render();toast("بدأ البرنامج من اليوم")}else{t.dataset.sure=1;t.textContent="اضغط مرة أخرى للتأكيد"}}
+ else if(a.reset){if(t.dataset.sure){localStorage.removeItem(KEY);location.reload()}else{t.dataset.sure=1;t.textContent="اضغط مرة أخرى للتأكيد"}}
+});
+document.addEventListener("change",function(e){var t=e.target,a=t.dataset;
+ if(t.dataset.c){if(cur!==dk(new Date())){render();return}day(cur).done[a.c]=t.checked;save();render();checkStreak()}
+ else if(a.ren){S.core.forEach(function(c){if(c.id===a.ren&&t.value.trim())c.n=t.value.trim()});save()}
+ else if(a.adj){S.set.adj[a.adj]=+t.value||0;save()}
+ else if(t.id==="la"||t.id==="lo"){var v=+t.value;if(t.id==="la"&&Math.abs(v)<=66)S.set.lat=v;if(t.id==="lo"&&Math.abs(v)<=180)S.set.lng=v;S.set.place="إحداثيات مخصصة";save()}
+ else if(t.id==="du"){S.set.duha=+t.value||0;save()}
+ else if(t.id==="nf"){S.set.notif=t.checked;save()}
+ else if(t.id==="hf"){H.from=t.value||H.from;render()}
+ else if(t.id==="ht"){H.to=t.value||H.to;render()}
+ else if(t.id==="au"&&t.files[0]){if(t.files[0].size>2097152){toast("الملف كبير. اختر ملفاً أقل من ٢ ميجا");return}var r=new FileReader();r.onload=function(){S.adhan=r.result;save();render()};r.readAsDataURL(t.files[0])}
+ else if(a.img){var id=a.img,fs=Array.prototype.slice.call(t.files),out=S.imgs[id]||[],n=0;fs.forEach(function(f){shrink(f,function(u){out.push(u);if(++n===fs.length){S.imgs[id]=out;save();render()}})})}
+ else if(t.id==="imp"&&t.files[0]){var r2=new FileReader();r2.onload=function(){try{var o=JSON.parse(r2.result);if(o&&o.core&&o.days){S=o;save();location.reload()}else toast("ملف غير صالح")}catch(x){toast("ملف غير صالح")}};r2.readAsText(t.files[0])}
+});
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset.ex){if(!canEdit(cur))return;var x=day(cur).ex.filter(function(y){return y.id===t.dataset.ex})[0];x.p=+t.value;$("#p"+x.id).textContent=AR(x.p)+"٪";save()}});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="nt")document.querySelector("[data-add]").click()});
+function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.78))};im.src=r.result};r.readAsDataURL(f)}
+
+/* ---- الأذان والإشعارات (يعمل والتطبيق مفتوح) ---- */
+var AC=null;
+function unlock(){try{if(!AC&&(window.AudioContext||window.webkitAudioContext))AC=new (window.AudioContext||window.webkitAudioContext)();if(AC&&AC.state==="suspended")AC.resume()}catch(e){}}
+function beep(){if(!AC)return;[0,.5,1,1.5].forEach(function(t,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=[523,659,784,1047][i];g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,AC.currentTime+t+.05);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.45);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.5)})}
+function notify(msg){try{if(!window.Notification||Notification.permission!=="granted")return;var go=function(){new Notification("يومي",{body:msg})};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(r){r?r.showNotification("يومي",{body:msg}):go()}).catch(function(){try{go()}catch(e){}})}else go()}catch(e){}}
+function adhan(msg){toast("🕌 "+msg);if(S.adhan){try{new Audio(S.adhan).play().catch(beep)}catch(e){beep()}}else beep();
+ try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}
+ notify(msg)}
+function tick(){if(!S.set.notif)return;var n=new Date(),nm=n.getHours()*60+n.getMinutes()+n.getSeconds()/60,k=dk(n),pt=calc(n);
+ PR.forEach(function(x){var t=pt[x[0]],f=k+x[0];if(nm>=t&&nm<t+3&&!S.fired[f]){S.fired[f]=1;Object.keys(S.fired).forEach(function(z){if(z.slice(0,10)<addD(k,-3))delete S.fired[z]});save();adhan("حان الآن موعد أذان "+x[1]+" ("+fmt(t)+")")}})}
+function checkStreak(){var n=streak(),m=Math.floor(n/30);if(m>S.miles){S.miles=m;save();var msg="مبروك! التزمت ١٠٠٪ لمدة "+(m===1?"شهر":AR(m*30)+" يوم")+" كاملة. كافئ نفسك 🎉";toast(msg);notify(msg)}else if(n<S.miles*30&&n<30)S.miles=Math.floor(n/30)}
+setInterval(tick,15000);document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();checkStreak();if(tab==="day")render()}});
+
+var ai=document.createElement("link");ai.rel="apple-touch-icon";ai.href="apple-icon.png";document.head.appendChild(ai);
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+render();tick();checkStreak();
+</script>
+</body>
+</html>
