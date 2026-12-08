@@ -144,7 +144,7 @@ function vHist(){
  return h+'</div>'}
 
 function vSet(){
- var s=S.set,h='<h1>الإعدادات</h1><h2>بداية البرنامج</h2><div class="card" style="padding-bottom:12px"><div class="row"><div class="grow">يبدأ البرنامج من: '+dlabel(S.start)+'</div></div><button class="p" data-start="1">سأبدأ من اليوم</button><div class="t" style="margin-top:6px">تبدأ الإحصائيات والسلسلة من اليوم، وتُخفى الأيام التي قبله. الأيام الماضية للعرض فقط دائماً، ويمكنك التخطيط ليوم غد فقط.</div></div><h2>المهام الأساسية</h2><div class="card">';
+ var s=S.set,h='<h1>الإعدادات</h1><div class="card" style="padding:12px;margin:12px 0"><div class="row" style="border:0"><div class="grow"><b>تثبيت تطبيق يومي</b><div class="t">أضف التطبيق إلى الشاشة الرئيسية واستخدمه كتطبيق مستقل.</div></div><span style="font-size:28px">📲</span></div><button class="p" data-install="1" style="width:100%">تثبيت التطبيق على الشاشة الرئيسية</button></div><h2>بداية البرنامج</h2><div class="card" style="padding-bottom:12px"><div class="row"><div class="grow">يبدأ البرنامج من: '+dlabel(S.start)+'</div></div><button class="p" data-start="1">سأبدأ من اليوم</button><div class="t" style="margin-top:6px">تبدأ الإحصائيات والسلسلة من اليوم، وتُخفى الأيام التي قبله. الأيام الماضية للعرض فقط دائماً، ويمكنك التخطيط ليوم غد فقط.</div></div><h2>المهام الأساسية</h2><div class="card">';
  S.core.forEach(function(c,i){h+='<div class="row"><input type="text" value="'+esc(c.n)+'" data-ren="'+c.id+'"><button class="x" data-up="'+i+'" aria-label="أعلى">▲</button><button class="x" data-del2="'+c.id+'" aria-label="حذف">✕</button></div>'});
  h+='<div class="row"><input type="text" id="nc" placeholder="مهمة أساسية جديدة"><button class="p" data-addc="1">إضافة</button></div></div>';
  h+='<h2>الموقع ومواعيد الصلاة</h2><div class="card" style="padding-bottom:12px"><div class="t" style="margin-top:8px">الطريقة: الهيئة المصرية العامة للمساحة (الفجر ١٩٫٥° والعشاء ١٧٫٥° والعصر المذهب الشافعي). المدينة الحالية: '+esc(s.place)+'</div>';
@@ -159,12 +159,59 @@ function vSet(){
  h+='<p class="t">احفظ نسخة احتياطية من وقت لآخر، لأن بياناتك محفوظة داخل جهازك فقط.</p><p><button data-reset="1" style="color:#c0392b">مسح كل البيانات</button></p>';
  return h}
 
+ /* ---- تثبيت التطبيق ---- */
+
+var installPrompt = null;
+
+window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    installPrompt = e;
+});
+
+window.addEventListener("appinstalled", function() {
+    installPrompt = null;
+    toast("تم تثبيت تطبيق يومي بنجاح 🎉");
+    if(tab === "set") render();
+});
+
+function installApp() {
+
+    if (window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true) {
+        toast("التطبيق مثبت بالفعل على جهازك");
+        return;
+    }
+
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (isIOS) {
+        alert("لتثبيت تطبيق يومي على الآيفون:\n\n1- اضغط على زر المشاركة Share في Safari.\n\n2- اختر Add to Home Screen (إضافة إلى الشاشة الرئيسية).\n\n3- اضغط Add (إضافة).");
+        return;
+    }
+
+    if (installPrompt) {
+        installPrompt.prompt();
+
+        installPrompt.userChoice.then(function(result) {
+            if (result.outcome === "accepted") {
+                toast("تم طلب تثبيت التطبيق");
+            }
+            installPrompt = null;
+        });
+
+        return;
+    }
+
+    toast("افتح قائمة المتصفح ⋮ ثم اختر Install app أو Add to Home Screen");
+}
+
 /* ---- أحداث ---- */
 function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},6000)}
 document.addEventListener("click",function(e){
- var t=e.target.closest("[data-tab],[data-nav],[data-go],[data-open],[data-add],[data-del],[data-del2],[data-up],[data-addc],[data-read],[data-rng],[data-gps],[data-perm],[data-test],[data-rmau],[data-rmimg],[data-exp],[data-reset],[data-start],[data-close]");
+var t=e.target.closest("[data-tab],[data-nav],[data-go],[data-open],[data-add],[data-del],[data-del2],[data-up],[data-addc],[data-read],[data-rng],[data-gps],[data-perm],[data-test],[data-rmau],[data-rmimg],[data-exp],[data-reset],[data-start],[data-close],[data-install]");
  if(!t)return;var a=t.dataset;unlock();
  if(a.tab){tab=a.tab;render();window.scrollTo(0,0)}
+ else if(a.install){installApp()}
  else if(a.nav){var nc=addD(cur,+a.nav);if(nc>=S.start&&nc<=addD(dk(new Date()),1)){cur=nc;addOpen=false;render()}}
  else if(a.go){cur=a.go;tab="day";render();window.scrollTo(0,0)}
  else if(a.open){addOpen=true;render();$("#nt").focus()}
